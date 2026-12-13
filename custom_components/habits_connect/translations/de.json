@@ -49,5 +49,34 @@
     "cannot_connect": {
       "message": "habits-connect ist nicht erreichbar."
     }
+  },
+  "entity": {
+    "binary_sensor": {
+      "done_today": {
+        "name": "Heute erledigt"
+      }
+    },
+    "sensor": {
+      "current_streak": {
+        "name": "Aktuelle Serie"
+      },
+      "completion_rate": {
+        "name": "Erfüllungsquote (30 Tage)"
+      },
+      "last_entry": {
+        "name": "Letzter Eintrag"
+      },
+      "share_status": {
+        "name": "Freigabestatus",
+        "state": {
+          "active": "Aktiv",
+          "inactive": "Inaktiv",
+          "ended": "Beendet",
+          "error": "Fehler",
+          "revoked": "Nicht mehr geteilt",
+          "stale_key": "Neu teilen"
+        }
+      }
+    }
   }
 }

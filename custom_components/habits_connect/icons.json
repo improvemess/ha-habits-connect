@@ -1,0 +1,26 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "done_today": {
+        "default": "mdi:checkbox-blank-circle-outline",
+        "state": {
+          "on": "mdi:check-circle"
+        }
+      }
+    },
+    "sensor": {
+      "current_streak": {
+        "default": "mdi:fire"
+      },
+      "completion_rate": {
+        "default": "mdi:percent"
+      },
+      "last_entry": {
+        "default": "mdi:calendar-check"
+      },
+      "share_status": {
+        "default": "mdi:share-variant"
+      }
+    }
+  }
+}

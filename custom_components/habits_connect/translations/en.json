@@ -49,5 +49,34 @@
     "cannot_connect": {
       "message": "Could not reach habits-connect."
     }
+  },
+  "entity": {
+    "binary_sensor": {
+      "done_today": {
+        "name": "Done today"
+      }
+    },
+    "sensor": {
+      "current_streak": {
+        "name": "Current streak"
+      },
+      "completion_rate": {
+        "name": "Completion rate (30 days)"
+      },
+      "last_entry": {
+        "name": "Last entry"
+      },
+      "share_status": {
+        "name": "Share status",
+        "state": {
+          "active": "Active",
+          "inactive": "Inactive",
+          "ended": "Ended",
+          "error": "Error",
+          "revoked": "No longer shared",
+          "stale_key": "Share again"
+        }
+      }
+    }
   }
 }
