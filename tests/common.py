@@ -29,3 +29,20 @@ def config_entry(**token_args: Any) -> MockConfigEntry:
         title="habits.example.com",
         data={"auth_implementation": DOMAIN, "url": URL, "token": token(**token_args)},
     )
+
+
+def habit(share_id: str = "s1", **fields: Any) -> dict[str, Any]:
+    """A habit as the API lists it."""
+    return {
+        "shareId": share_id,
+        "label": "Run",
+        "sharedBy": "Anna",
+        "status": "active",
+        "writable": True,
+        "name": "Running",
+        "kind": "YES_NO",
+        "currentStatus": "YES",
+        "currentStreakDays": 3,
+        "completionRateLast30Days": 0.5,
+        **fields,
+    }
