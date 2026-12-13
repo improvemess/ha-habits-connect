@@ -1,0 +1,37 @@
+set_entry:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: habits_connect
+    date:
+      selector:
+        date:
+    done:
+      selector:
+        boolean:
+    amount:
+      selector:
+        number:
+          min: 0
+          max: 1000000
+          step: any
+          mode: box
+    duration:
+      selector:
+        duration:
+    time_of_day:
+      selector:
+        time:
+    mode:
+      default: set
+      selector:
+        select:
+          translation_key: mode
+          options:
+            - set
+            - add
+    request_id:
+      selector:
+        text:

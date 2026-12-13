@@ -48,6 +48,27 @@
     },
     "cannot_connect": {
       "message": "Could not reach habits-connect."
+    },
+    "unknown_device": {
+      "message": "This device is not a shared habit."
+    },
+    "not_loaded": {
+      "message": "The account of this habit is not loaded."
+    },
+    "no_value": {
+      "message": "Give done, amount, duration or time of day."
+    },
+    "no_write_access": {
+      "message": "Recording is not allowed for this connection. Reconfigure the integration."
+    },
+    "not_writable": {
+      "message": "The owner does not allow recording entries in this habit."
+    },
+    "not_confirmed": {
+      "message": "Not confirmed. Retry with request ID {request_id}."
+    },
+    "refused": {
+      "message": "The entry was not accepted: {reason}"
     }
   },
   "entity": {
@@ -76,6 +97,54 @@
           "revoked": "No longer shared",
           "stale_key": "Share again"
         }
+      }
+    }
+  },
+  "services": {
+    "set_entry": {
+      "name": "Record entry",
+      "description": "Asks the owner's phone to record a day. The answer is pending until the phone has decided.",
+      "fields": {
+        "device_id": {
+          "name": "Habit",
+          "description": "The habit to record."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Day of the entry. Today if empty."
+        },
+        "done": {
+          "name": "Done",
+          "description": "For yes/no habits."
+        },
+        "amount": {
+          "name": "Amount",
+          "description": "For habits that record a number."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "For duration habits."
+        },
+        "time_of_day": {
+          "name": "Time of day",
+          "description": "The value of a time-of-day habit, otherwise when it was done."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "Replace the day or add to it."
+        },
+        "request_id": {
+          "name": "Request ID",
+          "description": "Only to retry: the ID from the error of the earlier attempt."
+        }
+      }
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "set": "Replace",
+        "add": "Add"
       }
     }
   }

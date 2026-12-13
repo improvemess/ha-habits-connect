@@ -22,5 +22,10 @@
         "default": "mdi:share-variant"
       }
     }
+  },
+  "services": {
+    "set_entry": {
+      "service": "mdi:calendar-edit"
+    }
   }
 }
