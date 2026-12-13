@@ -35,3 +35,5 @@ jobs:
       - uses: hacs/action@22.5.0
         with:
           category: integration
+          # HACS reads the license of the default branch, which has none before this merge.
+          ignore: license
