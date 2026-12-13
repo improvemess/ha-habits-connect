@@ -1,0 +1,42 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect habits-connect",
+        "description": "Home Assistant sees the habits that are shared with the connected service.",
+        "data": {
+          "url": "Server URL",
+          "allow_write": "Allow recording entries"
+        },
+        "data_description": {
+          "url": "Address of the habits-connect instance.",
+          "allow_write": "Also tick the box for writing on the sign-in page. The owner of a habit has to allow it, too."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "The access has expired or was revoked. Use the same connect code as before."
+      },
+      "reconfigure": {
+        "title": "Change access",
+        "data": {
+          "allow_write": "Allow recording entries"
+        },
+        "data_description": {
+          "allow_write": "Also tick the box for writing on the sign-in page."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter an https address."
+    },
+    "abort": {
+      "already_configured": "This account is already set up.",
+      "cannot_connect": "Could not reach habits-connect.",
+      "my_required": "My Home Assistant is required. Add the \"my\" integration (part of default_config) and try again.",
+      "reauth_successful": "Signed in again.",
+      "reconfigure_successful": "Access changed.",
+      "wrong_account": "This connect code belongs to a different account."
+    }
+  }
+}
