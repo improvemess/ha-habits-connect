@@ -1,9 +1,16 @@
 {
   "domain": "habits_connect",
   "name": "Improvemess Habits",
-  "after_dependencies": ["my"],
-  "codeowners": ["@oliverlorenz"],
-  "dependencies": ["auth"],
+  "after_dependencies": [
+    "my"
+  ],
+  "codeowners": [
+    "@oliverlorenz"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "auth"
+  ],
   "documentation": "https://github.com/improvemess/ha-habits-connect",
   "integration_type": "service",
   "iot_class": "cloud_polling",

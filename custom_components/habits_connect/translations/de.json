@@ -1,0 +1,42 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit habits-connect verbinden",
+        "description": "Home Assistant sieht die Habits, die mit dem verbundenen Dienst geteilt sind.",
+        "data": {
+          "url": "Server-URL",
+          "allow_write": "Aufzeichnen von Einträgen erlauben"
+        },
+        "data_description": {
+          "url": "Adresse der habits-connect-Instanz.",
+          "allow_write": "Auf der Anmeldeseite auch das Häkchen für das Schreiben setzen. Der Besitzer eines Habits muss es ebenfalls erlauben."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "description": "Der Zugang ist abgelaufen oder wurde widerrufen. Verwende denselben Connect-Code wie bisher."
+      },
+      "reconfigure": {
+        "title": "Zugriff ändern",
+        "data": {
+          "allow_write": "Aufzeichnen von Einträgen erlauben"
+        },
+        "data_description": {
+          "allow_write": "Auf der Anmeldeseite auch das Häkchen für das Schreiben setzen."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Gib eine https-Adresse ein."
+    },
+    "abort": {
+      "already_configured": "Dieses Konto ist bereits eingerichtet.",
+      "cannot_connect": "habits-connect ist nicht erreichbar.",
+      "my_required": "My Home Assistant wird benötigt. Füge die Integration \"my\" hinzu (Teil von default_config) und versuche es erneut.",
+      "reauth_successful": "Erneut angemeldet.",
+      "reconfigure_successful": "Zugriff geändert.",
+      "wrong_account": "Dieser Connect-Code gehört zu einem anderen Konto."
+    }
+  }
+}
