@@ -38,5 +38,16 @@
       "reconfigure_successful": "Access changed.",
       "wrong_account": "This connect code belongs to a different account."
     }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "The access to habits-connect is no longer valid."
+    },
+    "rate_limited": {
+      "message": "Too many requests to habits-connect."
+    },
+    "cannot_connect": {
+      "message": "Could not reach habits-connect."
+    }
   }
 }
