@@ -48,6 +48,27 @@
     },
     "cannot_connect": {
       "message": "habits-connect ist nicht erreichbar."
+    },
+    "unknown_device": {
+      "message": "Dieses Gerät ist kein geteiltes Habit."
+    },
+    "not_loaded": {
+      "message": "Das Konto dieses Habits ist nicht geladen."
+    },
+    "no_value": {
+      "message": "Gib erledigt, Menge, Dauer oder Uhrzeit an."
+    },
+    "no_write_access": {
+      "message": "Diese Verbindung darf nicht aufzeichnen. Konfiguriere die Integration neu."
+    },
+    "not_writable": {
+      "message": "Der Besitzer erlaubt für dieses Habit keine Einträge."
+    },
+    "not_confirmed": {
+      "message": "Nicht bestätigt. Wiederhole mit der Request-ID {request_id}."
+    },
+    "refused": {
+      "message": "Der Eintrag wurde nicht angenommen: {reason}"
     }
   },
   "entity": {
@@ -76,6 +97,54 @@
           "revoked": "Nicht mehr geteilt",
           "stale_key": "Neu teilen"
         }
+      }
+    }
+  },
+  "services": {
+    "set_entry": {
+      "name": "Eintrag aufzeichnen",
+      "description": "Bittet das Handy des Besitzers, einen Tag aufzuzeichnen. Die Antwort ist offen, bis das Handy entschieden hat.",
+      "fields": {
+        "device_id": {
+          "name": "Habit",
+          "description": "Das Habit, für das aufgezeichnet wird."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Tag des Eintrags. Leer bedeutet heute."
+        },
+        "done": {
+          "name": "Erledigt",
+          "description": "Für Ja/Nein-Habits."
+        },
+        "amount": {
+          "name": "Menge",
+          "description": "Für Habits, die eine Zahl erfassen."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Für Dauer-Habits."
+        },
+        "time_of_day": {
+          "name": "Uhrzeit",
+          "description": "Der Wert eines Uhrzeit-Habits, sonst wann es erledigt wurde."
+        },
+        "mode": {
+          "name": "Modus",
+          "description": "Den Tag ersetzen oder dazuzählen."
+        },
+        "request_id": {
+          "name": "Request-ID",
+          "description": "Nur zum Wiederholen: die ID aus der Fehlermeldung des ersten Versuchs."
+        }
+      }
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "set": "Ersetzen",
+        "add": "Addieren"
       }
     }
   }
