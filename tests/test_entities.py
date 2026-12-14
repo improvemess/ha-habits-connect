@@ -72,6 +72,8 @@ async def test_values(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker) 
         ({"currentStatus": "SKIP"}, 0, "off"),
         ({"currentStatus": "VALUE", "currentStreakDays": 1}, 0, "on"),
         ({"currentStatus": "VALUE", "currentStreakDays": 0}, 0, "off"),
+        # A joint habit's day without an entry of the sharer.
+        ({"currentStatus": "UNKNOWN", "todayState": "UNKNOWN", "joint": True}, 0, "off"),
     ],
 )
 async def test_done_today(
@@ -114,3 +116,60 @@ async def test_habits_come_and_go(
 
     await refresh(hass, freezer, aioclient_mock, [habit(), second])
     assert state(hass, "sensor", "current_streak") == "3"
+
+
+def joint(**fields: Any) -> dict[str, Any]:
+    return habit(joint=True, **fields)
+
+
+async def test_joint_habit(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    today = dt_util.now().date().isoformat()
+    # The other members are done, the sharer is not.
+    aioclient_mock.get(
+        HABITS,
+        json={
+            "habits": [
+                joint(currentStatus="NONE", jointlyDoneToday=False, missingMembers=1),
+            ]
+        },
+    )
+    await setup(hass)
+    assert state(hass, "binary_sensor", "done_today") == "off"
+    assert state(hass, "binary_sensor", "jointly_done_today") == "off"
+    assert state(hass, "sensor", "missing_members") == "1"
+    assert hass.states.get("binary_sensor.running_jointly_done_today") is not None
+    assert hass.states.get("sensor.running_missing_members") is not None
+
+    done = joint(lastCheckInDate=today, jointlyDoneToday=True, missingMembers=0)
+    await refresh(hass, freezer, aioclient_mock, [done])
+    assert state(hass, "binary_sensor", "jointly_done_today") == "on"
+    assert state(hass, "sensor", "missing_members") == "0"
+
+    await refresh(hass, freezer, aioclient_mock, [joint()])
+    assert state(hass, "binary_sensor", "jointly_done_today") == "unknown"
+    assert state(hass, "sensor", "missing_members") == "unknown"
+
+    await refresh(hass, freezer, aioclient_mock, [habit(joint=False)])
+    assert state(hass, "binary_sensor", "jointly_done_today") == "unavailable"
+    assert state(hass, "sensor", "missing_members") == "unavailable"
+
+
+@pytest.mark.parametrize("fields", [{}, {"joint": False}])
+async def test_only_joint_habits_get_joint_entities(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    freezer: FrozenDateTimeFactory,
+    fields: dict[str, Any],
+) -> None:
+    aioclient_mock.get(HABITS, json={"habits": [habit(**fields)]})
+    await setup(hass)
+    assert state(hass, "binary_sensor", "jointly_done_today") is None
+    assert state(hass, "sensor", "missing_members") is None
+
+    # It can turn into one, or only be readable later.
+    await refresh(hass, freezer, aioclient_mock, [joint(jointlyDoneToday=True)])
+    assert state(hass, "binary_sensor", "jointly_done_today") == "on"

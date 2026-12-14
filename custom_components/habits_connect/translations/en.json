@@ -75,9 +75,15 @@
     "binary_sensor": {
       "done_today": {
         "name": "Done today"
+      },
+      "jointly_done_today": {
+        "name": "Jointly done today"
       }
     },
     "sensor": {
+      "missing_members": {
+        "name": "Missing members"
+      },
       "current_streak": {
         "name": "Current streak"
       },

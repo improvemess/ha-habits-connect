@@ -6,6 +6,12 @@
         "state": {
           "on": "mdi:check-circle"
         }
+      },
+      "jointly_done_today": {
+        "default": "mdi:account-group-outline",
+        "state": {
+          "on": "mdi:account-group"
+        }
       }
     },
     "sensor": {
@@ -20,6 +26,9 @@
       },
       "share_status": {
         "default": "mdi:share-variant"
+      },
+      "missing_members": {
+        "default": "mdi:account-clock"
       }
     }
   },

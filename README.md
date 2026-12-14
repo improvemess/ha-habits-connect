@@ -4,7 +4,7 @@ Custom integration that shows [Improvemess Habits](https://github.com/improvemes
 Assistant through [habits-connect](https://github.com/improvemess/habits-connect): see whether a
 habit is done, watch streaks, and record entries from automations.
 
-**Not released yet.** It is tested against a mocked server only, not on a running Home Assistant
+**Early version.** It is tested against a mocked server only, not on a running Home Assistant
 ([#111](https://github.com/improvemess/habits-connect/issues/111),
 [#7](https://github.com/improvemess/ha-habits-connect/issues/7)).
 
@@ -14,7 +14,7 @@ habit is done, watch streaks, and record entries from automations.
 - [My Home Assistant](https://my.home-assistant.io/) (part of `default_config`): the server only
   redirects there after sign-in
 - A habits-connect instance with the fixed `home-assistant` client, `GET /api/v1/me` and the
-  `today` parameter. The default is `https://connect.habits.improvemess.com`.
+  `today` parameter; version 5.4.0 or newer for joint habits. The default is `https://connect.habits.improvemess.com`.
 - The Habits app with the friends feature
 
 ## Installation
@@ -56,6 +56,17 @@ One device per shared habit:
 | Completion rate (30 days) | Share of the last 30 days with a successful entry |
 | Last entry | Date of the latest entry |
 | Share status (diagnostic) | Whether the habit can be read. "Share again": share it once more in the app |
+
+Joint habits, which count as done only when every member did them, have two more entities. "Done
+today" stays what the person sharing the habit recorded.
+
+| Entity | Meaning |
+| --- | --- |
+| Jointly done today (`binary_sensor`) | Every member did it. Members with a skip or pause are not expected |
+| Missing members | Members who have not (yet) done it |
+
+Both are about the day, week, month or year containing today. Both are `unknown` if the phone of the
+person sharing the habit has sent no result, which does not mean that it was missed.
 
 Habits shared later appear by themselves; habits no longer shared are removed.
 
