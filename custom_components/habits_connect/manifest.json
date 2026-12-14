@@ -18,5 +18,5 @@
   "requirements": [
     "improvemess-habits@git+https://github.com/improvemess/lib-habits-connect-python@v0.2.0"
   ],
-  "version": "0.1.0"
+  "version": "1.0.0"
 }
