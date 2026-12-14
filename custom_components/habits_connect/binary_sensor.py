@@ -1,4 +1,4 @@
-"""Whether a habit is done today."""
+"""Whether a habit is done today, by the sharer and by every member of a joint habit."""
 
 from homeassistant.components.binary_sensor import BinarySensorEntity, BinarySensorEntityDescription
 from homeassistant.core import HomeAssistant
@@ -12,6 +12,9 @@ from .entity import HabitEntity
 PARALLEL_UPDATES = 0
 
 DONE_TODAY = BinarySensorEntityDescription(key="done_today", translation_key="done_today")
+JOINTLY_DONE_TODAY = BinarySensorEntityDescription(
+    key="jointly_done_today", translation_key="jointly_done_today"
+)
 
 
 async def async_setup_entry(
@@ -24,6 +27,12 @@ async def async_setup_entry(
         entry,
         async_add_entities,
         lambda coordinator, share_id: [DoneToday(coordinator, share_id, DONE_TODAY)],
+    )
+    add_per_habit(
+        entry,
+        async_add_entities,
+        lambda coordinator, share_id: [JointlyDoneToday(coordinator, share_id, JOINTLY_DONE_TODAY)],
+        wanted=lambda habit: habit.joint is True,
     )
 
 
@@ -39,3 +48,13 @@ class DoneToday(HabitEntity, BinarySensorEntity):
             # The list has no value; a value above 0 today is what gives a streak.
             return bool(habit.current_streak_days)
         return habit.current_status == "YES"
+
+
+class JointlyDoneToday(HabitEntity, BinarySensorEntity):
+    """On if every member did the joint habit. Unknown without a result."""
+
+    needs_joint_habit = True
+
+    @property
+    def is_on(self) -> bool | None:
+        return self.habit.jointly_done_today

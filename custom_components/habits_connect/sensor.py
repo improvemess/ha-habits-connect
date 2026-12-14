@@ -1,4 +1,7 @@
-"""Streak, completion rate, last entry and share status of a habit."""
+"""Streak, completion rate, last entry and share status of a habit.
+
+Joint habits also have the number of members who have not done it.
+"""
 
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -30,6 +33,7 @@ class HabitSensorDescription(SensorEntityDescription):
 
     value: Callable[[Habit], int | float | str | date | None]
     needs_readable_habit: bool = True
+    needs_joint_habit: bool = False
 
 
 def _rate(habit: Habit) -> float | None:
@@ -75,6 +79,16 @@ SENSORS = (
     ),
 )
 
+JOINT_SENSORS = (
+    HabitSensorDescription(
+        key="missing_members",
+        translation_key="missing_members",
+        state_class=SensorStateClass.MEASUREMENT,
+        value=lambda habit: habit.missing_members,
+        needs_joint_habit=True,
+    ),
+)
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -89,6 +103,14 @@ async def async_setup_entry(
             HabitSensor(coordinator, share_id, description) for description in SENSORS
         ],
     )
+    add_per_habit(
+        entry,
+        async_add_entities,
+        lambda coordinator, share_id: [
+            HabitSensor(coordinator, share_id, description) for description in JOINT_SENSORS
+        ],
+        wanted=lambda habit: habit.joint is True,
+    )
 
 
 class HabitSensor(HabitEntity, SensorEntity):
@@ -101,6 +123,7 @@ class HabitSensor(HabitEntity, SensorEntity):
     ) -> None:
         super().__init__(coordinator, share_id, description)
         self.needs_readable_habit = description.needs_readable_habit
+        self.needs_joint_habit = description.needs_joint_habit
 
     @property
     def native_value(self) -> int | float | str | date | None:

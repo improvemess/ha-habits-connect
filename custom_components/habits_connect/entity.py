@@ -21,6 +21,7 @@ class HabitEntity(CoordinatorEntity[HabitsCoordinator]):
 
     _attr_has_entity_name = True
     needs_readable_habit = True
+    needs_joint_habit = False
 
     def __init__(
         self, coordinator: HabitsCoordinator, share_id: str, description: EntityDescription
@@ -45,5 +46,7 @@ class HabitEntity(CoordinatorEntity[HabitsCoordinator]):
     @property
     def available(self) -> bool:
         if not super().available or self.share_id not in self.coordinator.data:
+            return False
+        if self.needs_joint_habit and not self.habit.joint:
             return False
         return not self.needs_readable_habit or self.habit.status not in UNREADABLE

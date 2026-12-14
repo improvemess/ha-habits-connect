@@ -1,4 +1,4 @@
 pytest-homeassistant-custom-component==0.13.375
 mypy==2.4.1
 ruff==0.17.7
-improvemess-habits @ git+https://github.com/improvemess/lib-habits-connect-python@v0.1.0
+improvemess-habits @ git+https://github.com/improvemess/lib-habits-connect-python@v0.2.0

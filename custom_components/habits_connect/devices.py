@@ -6,6 +6,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from improvemess_habits import Habit
 
 from .coordinator import HabitsConnectConfigEntry, HabitsCoordinator
 from .entity import device_identifier
@@ -16,14 +17,15 @@ def add_per_habit(
     entry: HabitsConnectConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
     create: Callable[[HabitsCoordinator, str], Iterable[Entity]],
+    wanted: Callable[[Habit], bool] = lambda habit: True,
 ) -> None:
-    """Add entities for every habit, now and whenever a new one is shared."""
+    """Add entities for every wanted habit, now and whenever one appears."""
     coordinator = entry.runtime_data
     known: set[str] = set()
 
     @callback
     def update() -> None:
-        new = set(coordinator.data) - known
+        new = {share_id for share_id, habit in coordinator.data.items() if wanted(habit)} - known
         # Forgotten habits are added again if they are shared again.
         known.intersection_update(coordinator.data)
         known.update(new)
